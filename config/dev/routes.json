@@ -1,0 +1,36 @@
+{
+  "routes": [
+    {
+      "name": "user-service",
+      "paths": ["/api/users", "/api/users/:id"],
+      "methods": ["GET", "POST", "PUT", "DELETE"],
+      "strip_prefix": "/api",
+      "add_prefix": "/v1",
+      "upstream": {
+        "targets": [
+          {"address": "user-svc:8080", "weight": 1}
+        ],
+        "health_check": {
+          "path": "/health",
+          "interval": "10s",
+          "timeout": "3s",
+          "healthy_threshold": 2,
+          "unhealthy_threshold": 3
+        }
+      },
+      "middlewares": {
+        "cors": {
+          "allowed_origins": ["*"],
+          "allowed_methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+          "allowed_headers": ["Authorization", "Content-Type"],
+          "max_age": 3600
+        },
+        "rate_limit": {
+          "requests": 1000,
+          "window": "60s",
+          "key_by": "header:X-Forwarded-For"
+        }
+      }
+    }
+  ]
+}

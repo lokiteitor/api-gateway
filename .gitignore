@@ -1,0 +1,21 @@
+# Binaries
+/gateway
+*.exe
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+*.key
+*.pem
+
+# Test
+coverage.out
